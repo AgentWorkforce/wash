@@ -1,6 +1,6 @@
-# Fast path: check, build and package wash on Blacksmith runners, outside the
-# shared GitHub-hosted queue. Anyone with write access (people or agents) may
-# start it; nothing runs until Khaliq approves the fast-path environment.
+# Fast path: check, build and package wash on GitHub-hosted runners. Anyone
+# with write access (people or agents) may start it; nothing runs until Khaliq
+# approves the fast-path environment.
 #
 # It runs the same checks as ci.yml (cargo fmt, release build + tests,
 # launcher smoke, package layout), builds the wash binary for the five
@@ -32,7 +32,7 @@ concurrency:
 jobs:
   check:
     environment: fast-path
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     outputs:
       sha: ${{ steps.sha.outputs.sha }}
     steps:
@@ -77,24 +77,24 @@ jobs:
       matrix:
         include:
           - target: aarch64-apple-darwin
-            os: blacksmith-6vcpu-macos-15
+            os: macos-15
             platform: darwin
             arch: arm64
           - target: x86_64-apple-darwin
-            os: blacksmith-6vcpu-macos-15
+            os: macos-15
             platform: darwin
             arch: x64
           - target: x86_64-unknown-linux-gnu
-            os: blacksmith-4vcpu-ubuntu-2404
+            os: ubuntu-24.04
             platform: linux
             arch: x64
           - target: aarch64-unknown-linux-gnu
-            os: blacksmith-4vcpu-ubuntu-2404
+            os: ubuntu-24.04
             platform: linux
             arch: arm64
             cross: true
           - target: x86_64-pc-windows-msvc
-            os: blacksmith-4vcpu-windows-2025
+            os: windows-2025
             platform: win32
             arch: x64
     steps:
@@ -148,7 +148,7 @@ jobs:
 
   pack:
     needs: [check, build]
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
